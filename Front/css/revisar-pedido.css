@@ -1,0 +1,60 @@
+.fld {
+    padding: 15px 16px 0;
+}
+
+.fld label {
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 7px;
+}
+
+.fld textarea {
+    width: 100%;
+    min-height: 72px;
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 11px 13px;
+    resize: vertical;
+    font-size: 14.5px;
+    background: var(--surface);
+}
+
+.urg {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.urg button {
+    flex: 1;
+    min-width: calc(50% - 3px);
+    min-height: 46px;
+    border-radius: 10px;
+    font-size: 13.5px;
+    font-weight: 600;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+}
+
+.urg button[aria-pressed="true"] {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+}
+
+.urg button[data-u="urgente"][aria-pressed="true"] {
+    background: var(--sodium);
+    border-color: var(--sodium);
+    color: #231A02;
+}
+
+.urg button[data-u="emergencia"][aria-pressed="true"] {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    color: #fff;
+}

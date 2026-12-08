@@ -1,0 +1,71 @@
+.trail {
+    position: relative;
+    padding-left: 23px;
+    margin-top: 4px;
+}
+
+.trail::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 7px;
+    bottom: 14px;
+    width: 2px;
+    background: var(--rule);
+}
+
+.tstep {
+    position: relative;
+    padding: 0 0 15px;
+}
+
+.tstep:last-child {
+    padding-bottom: 0;
+}
+
+.tstep::before {
+    content: '';
+    position: absolute;
+    left: -23px;
+    top: 4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2.5px solid var(--rule-strong);
+}
+
+.tstep.done::before {
+    background: var(--verdigris);
+    border-color: var(--verdigris);
+}
+
+.tstep.now::before {
+    background: var(--sodium);
+    border-color: var(--sodium);
+    box-shadow: 0 0 0 4px var(--sodium-wash);
+}
+
+.tstep.bad::before {
+    background: var(--crimson);
+    border-color: var(--crimson);
+    box-shadow: 0 0 0 4px var(--crimson-wash);
+}
+
+.tstep b {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.tstep.wait b {
+    color: var(--ink-faint);
+    font-weight: 500;
+}
+
+.tstep span {
+    display: block;
+    font-size: 12px;
+    color: var(--ink-soft);
+    margin: 1px 0 0;
+}

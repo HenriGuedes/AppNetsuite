@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Solicitar · Estoque Unidades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/solicitar.css">
+</head>
+
+<body>
+    <div class="shell">
+        <main class="page-body">
+            <div class="phead">
+                <h1>Solicitar reposição</h1>
+                <p>Pedido de transferência (TO) ao armazém central.</p>
+            </div>
+
+            <div class="sum">
+                <div class="sbox bad"><b class="mono" id="gZero">0</b><span>zerados</span></div>
+                <div class="sbox"><b class="mono" id="gSug">0</b><span>sugeridos</span></div>
+                <div class="sbox calm"><b class="mono" id="gVindo">0</b><span>já a caminho</span></div>
+            </div>
+
+            <div class="cap">
+                <div class="srch" style="margin-top:0">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="11" cy="11" r="7" />
+                        <path d="m20 20-3.5-3.5" />
+                    </svg>
+                    <input id="qSol" placeholder="Adicionar outro item ao pedido..." autocomplete="off">
+                </div>
+                <div class="res" id="resSol"></div>
+            </div>
+
+            <div class="slab">Sugestão automática</div>
+            <div id="listaSug"></div>
+        </main>
+
+        <div class="launch">
+            <div class="tot">
+                <span class="totl">Pedido</span>
+                <span class="totv vazio" id="totSol">nenhum item</span>
+            </div>
+            <button class="go" id="goSol" type="button" disabled>Revisar pedido</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/solicitar.js"></script>
+</body>
+
+</html>

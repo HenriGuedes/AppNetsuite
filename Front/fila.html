@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Fila · Estoque Unidades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/fila.css">
+</head>
+
+<body>
+    <div class="shell">
+        <main class="page-body">
+            <div class="phead">
+                <h1>Fila e histórico</h1>
+                <p>Lançamentos enviados e pendentes com o NetSuite.</p>
+            </div>
+
+            <div id="boxFila"></div>
+            <div class="slab">Aguardando envio</div>
+            <div id="listaFila"></div>
+            <div class="slab">Enviados hoje<span class="mono" id="cntHist">—</span></div>
+            <div id="listaHist"></div>
+        </main>
+    </div>
+
+    <script type="module" src="js/fila.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Conferência · Estoque Unidades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/conferencia.css">
+</head>
+
+<body class="notab">
+    <div class="shell">
+        <main class="page-body">
+            <div class="dhead">
+                <a class="back" href="receber.html">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                    Receber
+                </a>
+                <div class="dcode mono" id="confN">TO...</div>
+                <div class="dname" id="confR">MATRIZ → Unidade Tatuapé</div>
+                <div class="prog">
+                    <div class="pt">
+                        <span id="progT">0 de 0 itens conferidos</span>
+                        <span class="mono" id="progP">0%</span>
+                    </div>
+                    <div class="pb">
+                        <div class="pf" id="progF" style="width:0%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cap">
+                <button class="scan" id="btnScanGs1" type="button">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="16" rx="2" />
+                        <path d="M7 8v8M10 8v8M14 8v8M17 8v8" />
+                    </svg>
+                    <div>Ler código GS1 / etiqueta<small>Preenche lote e validade automaticamente</small></div>
+                </button>
+            </div>
+
+            <div class="slab">Itens da transferência</div>
+            <div id="listaConf"></div>
+        </main>
+
+        <div class="launch">
+            <div class="tot">
+                <span class="totl">Divergências</span>
+                <span class="totv" id="divConf">nenhuma</span>
+            </div>
+            <button class="go adapt" id="goConf" type="button" disabled>Receber no NetSuite</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/conferencia.js"></script>
+</body>
+
+</html>

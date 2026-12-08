@@ -1,0 +1,10 @@
+#listaFila .card,
+#listaHist .card {
+    transition: transform 0.14s ease, box-shadow 0.15s ease;
+}
+
+#listaFila .card:hover,
+#listaHist .card:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px -12px rgba(16, 20, 22, 0.25);
+}

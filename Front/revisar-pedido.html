@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>Revisar pedido · Estoque Unidades</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/revisar-pedido.css">
+</head>
+
+<body class="notab">
+    <div class="shell">
+        <main class="page-body">
+            <div class="dhead">
+                <a class="back" href="solicitar.html">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2.2">
+                        <path d="m15 18-6-6 6-6" />
+                    </svg>
+                    Solicitar
+                </a>
+                <div class="dname">Revisar pedido</div>
+                <div class="dsub" id="revSub">0 itens · do armazém</div>
+            </div>
+
+            <div class="slab">Itens</div>
+            <div id="listaRev"></div>
+
+            <div class="fld">
+                <label>Urgência</label>
+                <div class="urg" id="urg">
+                    <button data-u="rotina" aria-pressed="true" type="button">Rotina</button>
+                    <button data-u="semanal" aria-pressed="false" type="button">Semanal</button>
+                    <button data-u="urgente" aria-pressed="false" type="button">Urgente</button>
+                    <button data-u="emergencia" aria-pressed="false" type="button">Emergência</button>
+                </div>
+            </div>
+
+            <div class="fld">
+                <label for="obsSol">Observação (opcional)</label>
+                <textarea id="obsSol" placeholder="Ex.: bancada de hematologia sem estoque..."></textarea>
+            </div>
+        </main>
+
+        <div class="launch">
+            <div class="tot">
+                <span class="totl">Total</span>
+                <span class="totv" id="totRev">0 itens</span>
+            </div>
+            <button class="go" id="goEnviar" type="button">Enviar pedido</button>
+        </div>
+    </div>
+
+    <script type="module" src="js/revisar-pedido.js"></script>
+</body>
+
+</html>
