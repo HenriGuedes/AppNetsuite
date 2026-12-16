@@ -99,7 +99,7 @@ textarea {
         min-height: calc(100vh - 48px);
         border: 1px solid var(--rule);
         border-radius: 22px;
-        overflow: hidden;
+        overflow: clip;
         box-shadow: var(--shadow);
     }
 }
@@ -196,7 +196,7 @@ body[data-net="off"] .hazard {
 /* Cabeçalhos e seções */
 .page-body {
     flex: 1;
-    padding-bottom: 12px;
+    padding-bottom: 18px;
 }
 
 .phead {
@@ -737,6 +737,7 @@ body[data-net="off"] .go.adapt {
 .tabs {
     position: sticky;
     bottom: 0;
+    min-height: var(--tabh);
     z-index: 35;
     display: flex;
     background: var(--surface);

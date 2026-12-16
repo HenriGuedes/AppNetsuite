@@ -78,15 +78,6 @@ export function casa(texto, termo) {
 }
 
 export const CAT = {
-    'REA-1120': { nome: 'Reagente Hemoglobina 500 ml', un: 'frasco', custo: 189.0, min: 6, ideal: 12, lote: true, conta: '5-0001 Consumo Laboratório' },
-    'REA-1133': { nome: 'Reagente Glicose 1 L', un: 'frasco', custo: 142.0, min: 4, ideal: 10, lote: true, conta: '5-0001 Consumo Laboratório' },
-    'REA-1140': { nome: 'Reagente Colesterol 250 ml', un: 'frasco', custo: 96.0, min: 4, ideal: 10, lote: true, conta: '5-0001 Consumo Laboratório' },
-    'QUI-0847': { nome: 'Álcool 70% — 1000 ml', un: 'frasco', custo: 12.5, min: 20, ideal: 40, lote: true, conta: '5-0014 Material de Apoio' },
-    'CON-0310': { nome: 'Tubo EDTA 4 ml', un: 'unidade', custo: 1.4, min: 300, ideal: 900, lote: true, conta: '5-0001 Consumo Laboratório' },
-    'CON-0311': { nome: 'Ponteira 200 µl — cx 1000', un: 'caixa', custo: 74.0, min: 12, ideal: 24, lote: false, conta: '5-0014 Material de Apoio' },
-    'MAT-2301': { nome: 'Luva nitrílica M — par', un: 'par', custo: 0.85, min: 150, ideal: 400, lote: false, conta: '5-0014 Material de Apoio' },
-    'MAT-2302': { nome: 'Luva nitrílica G — par', un: 'par', custo: 0.85, min: 60, ideal: 160, lote: false, conta: '5-0014 Material de Apoio' },
-    'EPI-4501': { nome: 'Máscara N95 — unidade', un: 'unidade', custo: 8.3, min: 30, ideal: 60, lote: false, conta: '5-0014 Material de Apoio' },
 };
 
 function estadoInicial() {
@@ -95,59 +86,15 @@ function estadoInicial() {
         falharProximo: false,
         urgencia: 'rotina',
         obsSol: '',
-        baixa: [], // array de { cod, qtd, manual }
-        pedido: [], // array de { cod, qtd }
+        baixa: [],
+        pedido: [],
         conf: null,
         seq: { to: 2925, fila: 400, ns: 48300 },
-        estoque: {
-            'REA-1120': [
-                { lote: 'A23F91', val: '2026-12-18', qtd: 4, bin: 'A-04-02' },
-                { lote: 'B41K07', val: '2027-04-30', qtd: 9, bin: 'A-04-03' },
-            ],
-            'REA-1133': [
-                { lote: 'G77D12', val: '2026-10-31', qtd: 2, bin: 'A-05-01' },
-                { lote: 'H02E55', val: '2027-02-28', qtd: 6, bin: 'A-05-02' },
-            ],
-            'QUI-0847': [
-                { lote: 'Q1188', val: '2026-12-05', qtd: 12, bin: 'B-01-04' },
-                { lote: 'Q1204', val: '2027-06-30', qtd: 33, bin: 'B-01-05' },
-            ],
-            'CON-0310': [
-                { lote: 'T5519', val: '2027-09-30', qtd: 480, bin: 'C-02-01' },
-                { lote: 'T5603', val: '2028-01-31', qtd: 900, bin: 'C-02-02' },
-            ],
-            'CON-0311': [{ lote: null, val: null, qtd: 9, bin: 'C-03-01' }],
-            'MAT-2301': [{ lote: null, val: null, qtd: 280, bin: 'D-01-01' }],
-            'EPI-4501': [{ lote: null, val: null, qtd: 12, bin: 'D-02-01' }],
-            'MAT-2302': [{ lote: null, val: null, qtd: 64, bin: 'D-01-02' }],
-            'REA-1140': [],
-        },
-        tos: [
-            {
-                num: 'TO2899', st: 'transito', origem: 'MATRIZ', emissao: '2026-11-24', urg: 'PEDIDO DA SEMANA',
-                linhas: [
-                    { cod: 'REA-1120', ped: 6, exp: 6, rec: 0 },
-                    { cod: 'CON-0310', ped: 600, exp: 600, rec: 0 },
-                    { cod: 'MAT-2301', ped: 200, exp: 200, rec: 0 },
-                    { cod: 'EPI-4501', ped: 20, exp: 20, rec: 0 },
-                ],
-            },
-            {
-                num: 'TO2915', st: 'transito', origem: 'MATRIZ', emissao: '2026-11-25', urg: 'Pedido de urgência IMUNOLOGIA',
-                linhas: [
-                    { cod: 'REA-1133', ped: 4, exp: 4, rec: 0 },
-                    { cod: 'CON-0311', ped: 6, exp: 6, rec: 0 },
-                ],
-            },
-            {
-                num: 'TO2918', st: 'atender', origem: 'MATRIZ', emissao: '2026-11-25', urg: 'Pedido de rotina',
-                linhas: [{ cod: 'QUI-0847', ped: 24, exp: 0, rec: 0 }],
-            },
-        ],
+        estoque: {},
+        tos: [],
         fila: [],
     };
 }
-
 function carregarEstado() {
     try {
         const salvo = localStorage.getItem(CHAVE_STORAGE);

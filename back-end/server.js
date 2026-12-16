@@ -8,10 +8,17 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+// ==========================================
+// 1. CONFIGURAÇÃO E CONEXÃO COM O NETSUITE
+// ==========================================
 const urlNetsuite =
   "https://6933886-sb1.restlets.api.netsuite.com/app/site/hosting/restlet.nl?script=6228&deploy=1";
 
-// Conexão com NetSuite
+// URL do RESTlet que vai ler a busca salva "Reposição de Estoque" (ID 2993)
+const urlReposicaoNetsuite =
+  "https://6933886-sb1.restlets.api.netsuite.com/app/site/hosting/restlet.nl?script=6442&deploy=1";
+
+// Autenticação OAuth 1.0a usada para falar com os RESTlets do NetSuite
 const oauth = new OAuth({
   consumer: {
     key: process.env.NS_CONSUMER_KEY,
@@ -28,11 +35,10 @@ const token = {
   secret: process.env.NS_TOKEN_SECRET,
 };
 
-async function buscarNoNetsuite(locationId) {
-  const urlFinal = `${urlNetsuite}&locationId=${encodeURIComponent(locationId)}`;
-
+// Função genérica para chamar qualquer URL de RESTlet do NetSuite com OAuth
+async function chamarRestletNetsuite(urlCompleta) {
   const requestData = {
-    url: urlFinal,
+    url: urlCompleta,
     method: "GET",
   };
 
@@ -41,7 +47,7 @@ async function buscarNoNetsuite(locationId) {
   const realm = process.env.NS_ACCOUNT_ID?.toUpperCase();
   const authorization = `${header.Authorization},realm="${realm}"`;
 
-  const resposta = await fetch(urlFinal, {
+  const resposta = await fetch(urlCompleta, {
     method: "GET",
     headers: {
       Authorization: authorization,
@@ -58,6 +64,15 @@ async function buscarNoNetsuite(locationId) {
   }
 }
 
+// Consulta do RESTlet antigo (usado pelo /estoque)
+async function buscarNoNetsuite(locationId) {
+  const urlFinal = `${urlNetsuite}&locationId=${encodeURIComponent(locationId)}`;
+  return chamarRestletNetsuite(urlFinal);
+}
+
+// ==========================================
+// 2. FUNÇÕES DE ESTOQUE (NÃO ALTERADAS)
+// ==========================================
 function calcularStatusValidade(lotes) {
   const hoje = new Date();
   hoje.setHours(0, 0, 0, 0);
@@ -181,7 +196,81 @@ function montarEstoque(dadosBrutos) {
   };
 }
 
-// Estoque
+// ==========================================
+// 3. FUNÇÕES DE SOLICITAÇÃO DE REPOSIÇÃO
+// ==========================================
+
+// 3A. Busca os resultados da busca salva via RESTlet no NetSuite
+async function buscarBuscaSalvaReposicao(locationId, searchId = "COLE_AQUI_O_ID_REAL") {
+  const urlFinal = `${urlReposicaoNetsuite}&locationId=${encodeURIComponent(
+    locationId,
+  )}&searchId=${encodeURIComponent(searchId)}`;
+
+  const resposta = await chamarRestletNetsuite(urlFinal);
+
+  console.log(
+    "RETORNO BRUTO DO NETSUITE (TOTAL):",
+    resposta?.total ?? 0,
+    "| TÍTULO:",
+    resposta?.titulo,
+  );
+
+  if (Array.isArray(resposta)) return resposta;
+  if (Array.isArray(resposta?.linhas)) return resposta.linhas;
+  return [];
+}
+
+// 3B. Padroniza cada linha da busca salva para o formato que a tela "Solicitar" precisa
+// 3B. Padroniza cada item para o formato que a tela "Solicitar" precisa
+function formatarItemReposicao(linha) {
+  const saldo = Number(linha?.saldo ?? 0) || 0;
+  const ponto = Number(linha?.ponto ?? 0) || 0;
+  const seguranca = Number(linha?.seguranca ?? 0) || 0;
+
+  const limiteReferencia = ponto > 0 ? ponto : seguranca;
+  const ideal =
+    seguranca > ponto
+      ? seguranca
+      : ponto > 0
+        ? ponto * 2
+        : seguranca > 0
+          ? seguranca
+          : 0;
+
+  const precisaRepor =
+    limiteReferencia > 0 ? saldo <= limiteReferencia : saldo === 0 && ideal > 0;
+
+  const diferencaIdeal = Math.max(ideal - saldo, limiteReferencia - saldo);
+  const sugestao = precisaRepor ? Math.max(diferencaIdeal, 1) : 0;
+
+  return {
+    id: String(linha?.internalid ?? linha?.codigo ?? "").trim(),
+    codigo: String(linha?.codigo ?? "").trim(),
+    nome: String(linha?.nome ?? "").trim(),
+    localidade: String(linha?.localidade ?? "").trim(),
+    localidadeId: String(linha?.localidadeId ?? "").trim(),
+    status: precisaRepor ? "Urgente" : "OK",
+    saldo,
+    ponto,
+    seguranca,
+    aCaminho: 0,
+    ideal,
+    sugestao,
+  };
+}
+// 3C. Calcula os totais dos 3 boxes do topo da tela "Solicitar"
+function montarResumoReposicao(itens) {
+  return {
+    zerados: itens.filter((i) => i.saldo === 0).length,
+    sugeridos: itens.filter((i) => i.ponto > 0 && i.saldo <= i.ponto).length,
+    aCaminho: itens.filter((i) => i.aCaminho > 0).length,
+  };
+}
+// ==========================================
+// 4. ROTAS DA API (EXPRESS)
+// ==========================================
+
+// Rota de Estoque
 app.get("/estoque", async (req, res) => {
   try {
     const locationId = req.query.locationId;
@@ -199,6 +288,33 @@ app.get("/estoque", async (req, res) => {
   }
 });
 
+// Rota de Solicitação de Reposição
+app.get("/reposicao", async (req, res) => {
+  try {
+    const locationId = req.query.locationId;
+    const searchId = req.query.searchId || "2993";
+
+    if (!locationId) {
+      return res.status(400).json({ erro: "Informe o locationId na URL." });
+    }
+
+    const linhasBrutas = await buscarBuscaSalvaReposicao(locationId, searchId);
+    const itens = linhasBrutas.map(formatarItemReposicao);
+    const resumo = montarResumoReposicao(itens);
+
+    res.json({
+      ok: true,
+      resumo,
+      itens,
+    });
+  } catch (erro) {
+    res.status(500).json({ erro: erro.message });
+  }
+});
+
+// ==========================================
+// 5. INICIALIZAÇÃO DO SERVIDOR
+// ==========================================
 app.listen(3003, () => {
   console.log("Server funcionando");
 });

@@ -1,3 +1,5 @@
+import { montarChrome } from './store.js';
+
 const API_URL = "http://localhost:3003/estoque";
 const LOCATION_ID = "102";
 
@@ -169,4 +171,5 @@ function aoClicarChip(event) {
 buscaEl.addEventListener("input", aoDigitarBusca);
 document.addEventListener("click", aoClicarChip);
 
+montarChrome({ activeTab: 'estoque', hasTab: true, onChange: renderEstoque });
 carregarEstoque();

@@ -14,6 +14,13 @@ if (!state.pedido || state.pedido.length === 0) {
     window.location.href = 'solicitar.html';
 }
 
+// Busca o nome do item sem quebrar caso ele venha só da API/busca salva e não esteja no CAT local
+function nomeDoItem(item) {
+    if (item?.nome) return item.nome;
+    if (CAT[item?.cod]?.nome) return CAT[item.cod].nome;
+    return item?.cod || 'Item';
+}
+
 function renderRevisar() {
     const itens = state.pedido || [];
     $('revSub').textContent = `${plural(itens.length, 'item', 'itens')} · do armazém`;
@@ -22,7 +29,7 @@ function renderRevisar() {
         .map(
             (item) => `<div style="display:flex;gap:12px;padding:10px 16px;border-bottom:1px dashed var(--rule);align-items:baseline">
         <span class="mono" style="font-size:11px;font-weight:600;color:var(--methylene);flex:none;width:74px">${item.cod}</span>
-        <span style="flex:1;min-width:0;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${CAT[item.cod].nome}</span>
+        <span style="flex:1;min-width:0;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${nomeDoItem(item)}</span>
         <span class="mono" style="font-weight:700;flex:none">${item.qtd}</span>
       </div>`
         )
@@ -30,7 +37,7 @@ function renderRevisar() {
 
     let totalUnidades = 0;
     for (const item of itens) {
-        totalUnidades += item.qtd;
+        totalUnidades += Number(item.qtd || 0);
     }
     $('totRev').innerHTML = `<b>${itens.length}</b> ${itens.length === 1 ? 'item' : 'itens'} · <b>${totalUnidades}</b> un.`;
 
@@ -68,6 +75,7 @@ $('goEnviar').addEventListener('click', () => {
         obs: ($('obsSol').value || '').trim(),
         linhas: state.pedido.map((item) => ({
             cod: item.cod,
+            nome: nomeDoItem(item),
             ped: item.qtd,
             exp: 0,
             rec: 0,
@@ -77,7 +85,7 @@ $('goEnviar').addEventListener('click', () => {
     const qtdItens = state.pedido.length;
     let qtdUnidades = 0;
     for (const item of state.pedido) {
-        qtdUnidades += item.qtd;
+        qtdUnidades += Number(item.qtd || 0);
     }
 
     state.pedido = [];
